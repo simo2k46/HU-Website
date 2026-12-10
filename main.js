@@ -17,14 +17,14 @@ form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!input.checkValidity()) {
     input.setAttribute("aria-invalid", "true");
-    setStatus("Please enter a valid email address.", "error");
+    setStatus("Please enter a valid email address", "error");
     input.focus();
     return;
   }
   input.removeAttribute("aria-invalid");
 
   if (!NEWSLETTER_ENDPOINT) {
-    setStatus("Thanks — you're on the list.", "ok");
+    setStatus("Thanks — you're on the list", "ok");
     form.reset();
     return;
   }
@@ -39,10 +39,10 @@ form?.addEventListener("submit", async (e) => {
       body: new FormData(form),
     });
     if (!res.ok) throw new Error(res.statusText);
-    setStatus("Thanks — you're on the list.", "ok");
+    setStatus("Thanks — you're on the list", "ok");
     form.reset();
   } catch {
-    setStatus("Something went wrong. Please try again.", "error");
+    setStatus("Something went wrong, please try again", "error");
   } finally {
     button.disabled = false;
   }
