@@ -60,10 +60,27 @@ a:hover { color: var(--white); }
 .bar__link { padding: 12px 0; min-width: 72px; }
 .bar__link:last-child { text-align: right; }
 .bar__logo { font-size: 20px; letter-spacing: 0.04em; }
-.bar__pill { padding: 12px 22px; border: 1.5px solid var(--white); border-radius: 999px; }
 .bar--foot { border-top: 1px solid var(--line); font-size: 13px; }
 .bar--foot a { color: var(--ink); }
 .bar--foot .bar__logo { font-size: 18px; }
+
+/* ---------- Top bar (proportions taken from the brand nav artwork) ---------- */
+.topbar {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+  --pt: clamp(24px, 6.15vw, 124px); --pb: clamp(20px, 2vw, 40px);
+  padding: var(--pt) max(20px, 8.85vw) var(--pb) max(20px, 8.2vw);
+  min-height: calc(var(--pt) + var(--pb) + clamp(27px, 5.4vw, 114px));
+}
+.topbar a { color: #efefef; transition: opacity .15s; }
+.topbar a:hover { opacity: .7; }
+.topbar__link {
+  padding: 12px 0;
+  font-size: clamp(13px, 1.18vw, 25px); font-weight: 600; letter-spacing: 0;
+}
+/* logo stays dead centre regardless of the words' widths */
+.topbar__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, calc(-50% + (var(--pt) - var(--pb)) / 2)); }
+.topbar__logo img { display: block; width: clamp(104px, 20.9vw, 440px); height: auto; }
 
 /* ---------- Hero ---------- */
 .hero { overflow: hidden; background: var(--bg); }
